@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roombook</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Roombook</h1>
+    <p class="tagline">Add meeting rooms, book them and see what is free.</p>
+  </header>
+
+  <div class="messages">
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="error" class="error" role="alert"></div>
+  </div>
+
+  <main class="grid">
+    <section class="card" aria-labelledby="add-room-heading">
+      <h2 id="add-room-heading">Add a room</h2>
+      <form id="room-form" novalidate>
+        <div class="field">
+          <label for="room-name">Name</label>
+          <input id="room-name" name="name" type="text" maxlength="100" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="room-capacity">Capacity</label>
+          <input id="room-capacity" name="capacity" type="number" min="1" step="1" required>
+        </div>
+        <button type="submit">Add room</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="rooms-heading">
+      <h2 id="rooms-heading">Rooms</h2>
+      <p id="rooms-empty" class="empty">No rooms yet.</p>
+      <ul id="rooms-list" class="list"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="book-heading">
+      <h2 id="book-heading">Book a room</h2>
+      <form id="booking-form" novalidate>
+        <div class="field">
+          <label for="booking-room">Room</label>
+          <select id="booking-room" name="room_id" required></select>
+        </div>
+        <div class="field">
+          <label for="booking-title">Title</label>
+          <input id="booking-title" name="title" type="text" maxlength="200" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="booking-organiser">Organiser</label>
+          <input id="booking-organiser" name="organiser" type="text" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="booking-attendees">Attendees</label>
+          <input id="booking-attendees" name="attendees" type="number" min="1" step="1" required>
+        </div>
+        <div class="field">
+          <label for="booking-start">Start (your local time)</label>
+          <input id="booking-start" name="start" type="datetime-local" required>
+        </div>
+        <div class="field">
+          <label for="booking-end">End (your local time)</label>
+          <input id="booking-end" name="end" type="datetime-local" required>
+        </div>
+        <button type="submit">Book room</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="free-heading">
+      <h2 id="free-heading">Find free rooms</h2>
+      <form id="availability-form" novalidate>
+        <div class="field">
+          <label for="free-start">Start (your local time)</label>
+          <input id="free-start" name="start" type="datetime-local" required>
+        </div>
+        <div class="field">
+          <label for="free-end">End (your local time)</label>
+          <input id="free-end" name="end" type="datetime-local" required>
+        </div>
+        <div class="field">
+          <label for="free-capacity">Minimum capacity</label>
+          <input id="free-capacity" name="capacity" type="number" min="1" step="1" value="1">
+        </div>
+        <button type="submit">Find free rooms</button>
+      </form>
+      <p id="free-summary" class="empty" hidden></p>
+      <ul id="free-list" class="list"></ul>
+    </section>
+
+    <section class="card wide" aria-labelledby="bookings-heading">
+      <h2 id="bookings-heading">Bookings</h2>
+      <form id="bookings-filter" class="inline-form" novalidate>
+        <div class="field">
+          <label for="filter-room">Room</label>
+          <select id="filter-room" name="room_id"></select>
+        </div>
+        <div class="field">
+          <label for="filter-date">Date (UTC day)</label>
+          <input id="filter-date" name="date" type="date">
+        </div>
+        <button type="submit">Show bookings</button>
+        <button type="button" id="filter-clear" class="secondary">Clear filters</button>
+      </form>
+      <p class="hint">Times are shown in your local time zone (<span id="local-tz"></span>) with UTC alongside.</p>
+      <p id="bookings-empty" class="empty">No bookings.</p>
+      <ul id="bookings-list" class="list bookings"></ul>
+    </section>
+  </main>
+</body>
+</html>
